@@ -79,8 +79,8 @@ spec:
               mkdir -p /work/source /work/layers/keep
               printf '%s\n' '#!/bin/sh' 'echo clean' > /work/source/clean.sh
 
-              # A right-to-left override in a comment is a Unicode finding.
-              printf '#!/bin/sh\n# Bidirectional control: \u202e\necho hello\n' > /work/layers/keep/image-only.sh
+              # Use a shell snippet without a shebang so libmagic classifies it as text.
+              printf '# Bidirectional control: \u202e\necho hello\n' > /work/layers/keep/image-only.sh
               tar -cf /work/keep.tar -C /work/layers/keep image-only.sh
               printf '{"architecture":"amd64","os":"linux","rootfs":{"type":"layers","diff_ids":[]}}' > /work/config.json
 
