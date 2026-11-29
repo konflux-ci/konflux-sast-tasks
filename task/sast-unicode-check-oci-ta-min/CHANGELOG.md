@@ -13,9 +13,9 @@ If that's not something you ever plan to do, consider removing this section.
 
 ## 0.4.2
 
-### Added
+### Changed
 
-- Added opt-in scanning of files fetched from raw OCI artifacts and matching titled ModelCar image layers.
+- Align the version with the standard Trusted Artifacts task.
 
 ## 0.4.1
 

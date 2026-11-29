@@ -33,3 +33,20 @@
     requests:
       memory: 256Mi
       cpu: 128m
+
+# The minimal task keeps its resource budget by dropping the optional fetch.
+- op: test
+  path: /spec/steps/1/name
+  value: fetch-extra-artifacts
+- op: remove
+  path: /spec/steps/1
+- op: test
+  path: /spec/params/1/name
+  value: FETCH_EXTRA_ARTIFACTS
+- op: remove
+  path: /spec/params/1
+- op: test
+  path: /spec/params/0/name
+  value: EXTRA_ARTIFACT_FILTER
+- op: remove
+  path: /spec/params/0
