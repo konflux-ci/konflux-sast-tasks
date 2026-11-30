@@ -11,6 +11,12 @@ If that's not something you ever plan to do, consider removing this section.
 
 *Nothing yet.*
 
+## 0.1.2
+
+### Changed
+
+- Align the version with the standard Trusted Artifacts task.
+
 ## 0.1.1
 
 ### Fixed
