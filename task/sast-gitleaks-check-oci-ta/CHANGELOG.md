@@ -11,6 +11,12 @@ If that's not something you ever plan to do, consider removing this section.
 
 *Nothing yet.*
 
+## 0.1.1
+
+### Changed
+
+- Read the default KFP URL from the `konflux-info/cluster-config` ConfigMap.
+
 ## 0.1.0
 
 ### Added
