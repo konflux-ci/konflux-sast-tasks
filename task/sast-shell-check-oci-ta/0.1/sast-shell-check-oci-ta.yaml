@@ -446,7 +446,11 @@ spec:
         fi
 
         if [[ "${KFP_CLONED}" -eq "0" ]]; then
-          echo "WARN: Failed to clone known-false-positives at ${KFP_GIT_URL}, scan results will not be filtered"
+          if [[ -z "${KFP_GIT_URL}" ]]; then
+            echo "INFO: No KFP URL configured, skipping KFP clone; scan results will not be filtered"
+          else
+            echo "WARN: Failed to clone known-false-positives at ${KFP_GIT_URL}, scan results will not be filtered"
+          fi
         else
           echo "INFO: Filtering false positives in results files using csfilter-kfp..."
 
