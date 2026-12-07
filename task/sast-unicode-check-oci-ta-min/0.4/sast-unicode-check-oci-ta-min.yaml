@@ -150,7 +150,13 @@ spec:
         >raw_sast_unicode_check_out.txt \
         2>raw_sast_unicode_check_out.log ||
         FUC_EXIT_CODE=$?
-      if [[ "${FUC_EXIT_CODE}" -ne 0 ]] && [[ "${FUC_EXIT_CODE}" -ne 1 ]]; then
+      # Exit 1 means findings, but config-loading exceptions also exit 1.
+      # Reject exit 1 without raw findings before KFP filtering can remove them.
+      # This does not detect crashes after partial findings; an upstream fix
+      # must distinguish scanner errors from findings with separate exit codes.
+      if [[ "${FUC_EXIT_CODE}" -ne 0 ]] && {
+        [[ "${FUC_EXIT_CODE}" -ne 1 ]] || [[ ! -s raw_sast_unicode_check_out.txt ]]
+      }; then
         echo "Failed to run find-unicode-control command" >&2
         cat raw_sast_unicode_check_out.log
         note="Task $(context.task.name) failed: For details, check Tekton task log."
