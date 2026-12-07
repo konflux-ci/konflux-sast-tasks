@@ -11,6 +11,13 @@ If that's not something you ever plan to do, consider removing this section.
 
 *Nothing yet.*
 
+## 0.4.4
+
+### Fixed
+
+- Report an error when the Unicode scanner exits with status 1 without raw findings,
+  preventing missing or invalid configuration from being reported as a successful scan.
+
 ## 0.4.3
 
 ### Changed
