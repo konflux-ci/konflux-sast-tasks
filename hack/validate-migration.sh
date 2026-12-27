@@ -30,11 +30,12 @@ SCRIPTDIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" >/dev/null 2>&1 && pwd)"
 cd "$SCRIPTDIR/.." || exit 1
 unset SCRIPTDIR
 
-declare -r BUILD_PIPELINE_CONFIG=https://raw.githubusercontent.com/redhat-appstudio/infra-deployments/refs/heads/main/components/build-service/base/build-pipeline-config/build-pipeline-config.yaml
+declare -r BUILD_PIPELINE_CONFIG=https://raw.githubusercontent.com/konflux-ci/konflux-ci/main/operator/upstream-kustomizations/build-service/core/build-pipeline-config.yaml
 declare -r LABEL_TASK_VERSION=app.kubernetes.io/version
 
 WORK_DIR=$(mktemp -d --suffix=-validate-migrations)
 declare -r WORK_DIR
+trap 'rm -rf "$WORK_DIR"' EXIT
 
 : "${DEFAULT_BRANCH:=main}"
 declare -r DEFAULT_BRANCH
@@ -66,7 +67,6 @@ wrapped_diff() {
 
 
 prepare_pipelines() {
-    local -a pl_names_in_config
     local pushed_pipelines
 
     mkdir -p "${WORK_DIR}/pipelines/pushed"
@@ -77,7 +77,6 @@ prepare_pipelines() {
     )
 
     while read -r pl_name pl_bundle; do
-        pl_names_in_config+=("$pl_name")
         pl_file="${WORK_DIR}/pipelines/pushed/${pl_name}.yaml"
         info "fetch pipeline $pl_name from bundle $pl_bundle -> $pl_file"
         tkn bundle list "$pl_bundle" pipeline "$pl_name" -o yaml >"$pl_file"
@@ -140,11 +139,7 @@ check_apply_on_pipelines() {
 # Run shellcheck against the given migration file without rules customization.
 # Developers could write inline shellcheck rules.
 check_pass_shellcheck() {
-    local -r migration_file=$1
-    if shellcheck -s bash "$migration_file"; then
-        return 0
-    fi
-    return 1
+    shellcheck -s bash "$1"
 }
 
 # Determine if a task is a normal task. 0 returns if it is, otherwise 1 is returned.
@@ -270,6 +265,7 @@ is_migration_file() {
 # inspects changed files from current branch directly.
 list_migration_files() {
     local task_dir_path  # Used as key for TASK_MIGRATIONS
+    local task_name
     local file_list
     file_list=$(git diff --name-status "$(git merge-base HEAD "$DEFAULT_BRANCH")")
     local seen=
@@ -289,8 +285,17 @@ $task_dir_path"
                     echo "$origin_path"
                 fi
                 ;;
-            D | M)
-                error "It is not allowed to delete or modify existing migration file: $origin_path"
+            D)
+                task_name=$(awk -F '/' '{ print $2 }' <<<"$origin_path")
+                if [[ ! -e "task/$task_name" ]]; then
+                    # Deleting migrations of a deleted task is fine
+                    continue
+                fi
+                error "It is not allowed to delete existing migration file: $origin_path"
+                exit 1
+                ;;
+            M)
+                error "It is not allowed to modify existing migration file: $origin_path"
                 error "Please bump task version in the label '${LABEL_TASK_VERSION}' and create a new migration file."
                 exit 1
                 ;;
