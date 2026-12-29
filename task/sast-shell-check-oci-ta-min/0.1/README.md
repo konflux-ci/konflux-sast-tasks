@@ -6,6 +6,7 @@ ShellCheck is a static analysis tool, gives warnings and suggestions for bash/sh
 ## Parameters
 |name|description|default value|required|
 |---|---|---|---|
+|EXCLUDE_DIRS|Directories in component's source code to leave out of the scan, relative to the source root (for example "vendor"). Multiple values should be separated with commas. Empty by default.|""|false|
 |IMP_FINDINGS_ONLY|Whether to include important findings only|true|false|
 |KFP_GIT_URL|Known False Positives (KFP) git URL (optionally taking a revision delimited by \#). Defaults to "SITE_DEFAULT", which means the "kfp-gitlab-url" value from the konflux-info/cluster-config ConfigMap is used when present. If that value does not exist, KFP filtering is disabled. If set to an empty string, the KFP filtering is disabled.|SITE_DEFAULT|false|
 |PROJECT_NAME|Name of the scanned project, used to find path exclusions. By default, the Konflux component name will be used.|""|false|

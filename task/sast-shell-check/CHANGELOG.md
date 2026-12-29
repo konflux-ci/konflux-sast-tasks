@@ -11,6 +11,12 @@ If that's not something you ever plan to do, consider removing this section.
 
 *Nothing yet.*
 
+## 0.1.4
+
+### Added
+
+- Added the optional `EXCLUDE_DIRS` parameter to leave directories out of the scan.
+
 ## 0.1.3
 
 ### Changed

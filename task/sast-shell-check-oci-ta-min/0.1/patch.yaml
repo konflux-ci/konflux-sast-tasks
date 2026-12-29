@@ -41,12 +41,12 @@
 - op: remove
   path: /spec/steps/1
 - op: test
-  path: /spec/params/1/name
+  path: /spec/params/2/name
   value: FETCH_EXTRA_ARTIFACTS
 - op: remove
-  path: /spec/params/1
+  path: /spec/params/2
 - op: test
-  path: /spec/params/0/name
+  path: /spec/params/1/name
   value: EXTRA_ARTIFACT_FILTER
 - op: remove
-  path: /spec/params/0
+  path: /spec/params/1

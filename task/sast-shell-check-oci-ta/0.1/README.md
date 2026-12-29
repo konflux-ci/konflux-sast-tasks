@@ -6,6 +6,7 @@ ShellCheck is a static analysis tool, gives warnings and suggestions for bash/sh
 ## Parameters
 |name|description|default value|required|
 |---|---|---|---|
+|EXCLUDE_DIRS|Directories in component's source code to leave out of the scan, relative to the source root (for example "vendor"). Multiple values should be separated with commas. Empty by default.|""|false|
 |EXTRA_ARTIFACT_FILTER|Extended regex matching org.opencontainers.image.title and olot.layer.content.inlayerpath when present and FETCH_EXTRA_ARTIFACTS=true.|[.][a-z]*sh$|false|
 |FETCH_EXTRA_ARTIFACTS|When "true", fetch files matching EXTRA_ARTIFACT_FILTER from image-url@image-digest into /var/workdir/source alongside the restored SOURCE_ARTIFACT. Supports raw OCI artifacts and titled layers in container images such as ModelCar.|false|false|
 |IMP_FINDINGS_ONLY|Whether to include important findings only|true|false|
